@@ -1,0 +1,211 @@
+---
+import { GALLERY_FEATURES } from '../data/features';
+import PhoneFrame from './PhoneFrame.astro';
+
+const firstFeature = GALLERY_FEATURES[0];
+---
+
+<div class="gallery-root" data-feature-gallery>
+  <!-- Progressive Desktop Interactive Stage (activated by gallery.ts on >= 1024px) -->
+  <div class="gallery-interactive" data-gallery-interactive hidden>
+    <div class="gallery-copy-col">
+      <div class="gallery-tabs" role="group" aria-label="Experience stories">
+        {
+          GALLERY_FEATURES.map((feat, idx) => (
+            <button
+              type="button"
+              class={`gallery-tab ${idx === 0 ? 'is-active' : ''}`}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              data-gallery-btn={feat.id}
+            >
+              <span class="gallery-tab-idx">{feat.indexLabel}</span>
+              <span>{feat.tabLabel}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="gallery-story-panel gallery-stage-fade" data-gallery-copy-panel>
+        <p class="eyebrow" data-gallery-index>
+          {firstFeature.indexLabel} · {firstFeature.tabLabel}
+        </p>
+        <h3 class="gallery-story-title" data-gallery-title>{firstFeature.title}</h3>
+        <p class="gallery-story-copy" data-gallery-copy>{firstFeature.copy}</p>
+      </div>
+      <p class="sr-only" aria-live="polite" data-gallery-live></p>
+    </div>
+
+    <div class="gallery-stage-col">
+      <div class="gallery-stage-frame gallery-stage-fade" data-gallery-media-panel>
+        <PhoneFrame
+          imageBase={firstFeature.imageBase}
+          width={firstFeature.width}
+          height={firstFeature.height}
+          alt={firstFeature.alt}
+          caption={firstFeature.caption}
+          id="gallery-active-frame"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Baseline Sequential Layout (no-JS fallback & <1024px mobile stacked experience) -->
+  <div class="gallery-sequential" data-gallery-sequential>
+    {
+      GALLERY_FEATURES.map((feat, idx) => (
+        <article class={`story-row ${idx % 2 === 1 ? 'story-row--alt' : ''}`}>
+          <div class="story-text">
+            <p class="eyebrow">
+              {feat.indexLabel} · {feat.tabLabel}
+            </p>
+            <h3 class="story-title">{feat.title}</h3>
+            <p class="story-copy">{feat.copy}</p>
+          </div>
+          <div class="story-media">
+            <PhoneFrame
+              imageBase={feat.imageBase}
+              width={feat.width}
+              height={feat.height}
+              alt={feat.alt}
+              caption={feat.caption}
+            />
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .gallery-interactive {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .gallery-root.is-enhanced .gallery-interactive {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .gallery-root.is-enhanced .gallery-sequential {
+      display: none;
+    }
+  }
+
+  .gallery-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px;
+    background: var(--zen-surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-bottom: 36px;
+  }
+
+  .gallery-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: var(--radius-btn);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .gallery-tab:hover {
+    color: var(--obsidian);
+  }
+
+  .gallery-tab.is-active,
+  .gallery-tab[aria-pressed='true'] {
+    background: var(--royal-cobalt);
+    color: var(--white);
+    border-color: var(--royal-cobalt);
+  }
+
+  .gallery-tab-idx {
+    font-size: 0.75rem;
+    opacity: 0.85;
+  }
+
+  .gallery-story-title {
+    margin-top: 12px;
+    font-size: 2rem;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .gallery-story-copy {
+    margin-top: 16px;
+    max-width: 44ch;
+  }
+
+  .gallery-stage-col {
+    display: flex;
+    justify-content: center;
+    padding: 32px;
+    border-radius: var(--radius-stage);
+    background: var(--zen-surface);
+    border: 1px solid var(--line);
+  }
+
+  /* Sequential layout */
+  .gallery-sequential {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  .story-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .story-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .story-row--alt .story-text {
+      order: 2;
+    }
+
+    .story-row--alt .story-media {
+      order: 1;
+    }
+  }
+
+  .story-title {
+    margin-top: 10px;
+  }
+
+  .story-copy {
+    margin-top: 12px;
+    max-width: 48ch;
+  }
+
+  .story-media {
+    display: flex;
+    justify-content: center;
+    padding: 24px;
+    border-radius: var(--radius-stage);
+    background: var(--zen-surface);
+    border: 1px solid var(--line);
+  }
+</style>

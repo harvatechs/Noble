@@ -1,0 +1,69 @@
+---
+import { PRODUCT } from '../data/product';
+import Icon from './Icon.astro';
+
+export interface Props {
+  variant?: 'primary' | 'compact';
+  showSecondary?: boolean;
+  class?: string;
+}
+
+const { variant = 'primary', showSecondary = true, class: className = '' } = Astro.props;
+
+const isConfirmed = PRODUCT.releaseStatus === 'confirmed';
+const primaryHref = isConfirmed ? PRODUCT.urls.directApk : PRODUCT.urls.releasesIndex;
+const primaryLabel = isConfirmed
+  ? variant === 'compact'
+    ? 'Download alpha'
+    : 'Download alpha for Android'
+  : 'View release details';
+---
+
+<div class={`download-action ${className}`}>
+  <a
+    href={primaryHref}
+    class={`btn btn--primary ${variant === 'compact' ? 'btn--compact' : ''}`}
+    rel="noopener noreferrer"
+  >
+    <Icon name="download" size={variant === 'compact' ? 16 : 18} />
+    <span>{primaryLabel}</span>
+  </a>
+
+  {
+    showSecondary && variant === 'primary' && (
+      <a href="#engine" class="btn btn--secondary">
+        <span>Explore the engine</span>
+        <Icon name="arrow-right" size={18} />
+      </a>
+    )
+  }
+</div>
+
+{
+  !isConfirmed && variant === 'primary' && (
+    <p class="availability-note">
+      The alpha download is not currently confirmed. Check the project repository for availability.
+    </p>
+  )
+}
+
+<style>
+  .download-action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  @media (max-width: 479px) {
+    .download-action:not(.download-action--inline) .btn {
+      width: 100%;
+    }
+  }
+
+  .availability-note {
+    margin-top: 12px;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+</style>

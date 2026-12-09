@@ -1,0 +1,34 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import AlphaStatus from '../sections/AlphaStatus.astro';
+import Download from '../sections/Download.astro';
+import Engine from '../sections/Engine.astro';
+import Experience from '../sections/Experience.astro';
+import Hero from '../sections/Hero.astro';
+import OpenSource from '../sections/OpenSource.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout>
+  <Header />
+  <main id="main" tabindex="-1">
+    <Hero />
+    <Experience />
+    <Engine />
+    <AlphaStatus />
+    <OpenSource />
+    <Download />
+  </main>
+  <Footer />
+
+  <script>
+    import { initNavigation } from '../scripts/navigation';
+    import { initGallery } from '../scripts/gallery';
+    import { initMotion } from '../scripts/motion';
+
+    initNavigation();
+    initGallery();
+    initMotion();
+  </script>
+</SiteLayout>

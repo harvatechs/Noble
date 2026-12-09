@@ -1,0 +1,109 @@
+---
+export interface Props {
+  imageBase: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption?: string;
+  priority?: boolean;
+  class?: string;
+  id?: string;
+}
+
+const {
+  imageBase,
+  width,
+  height,
+  alt,
+  caption,
+  priority = false,
+  class: className = '',
+  id,
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const src360 = `${base}media/screenshots/${imageBase}-360w.webp`;
+const src540 = `${base}media/screenshots/${imageBase}-540w.webp`;
+const src720 = `${base}media/screenshots/${imageBase}-720w.webp`;
+---
+
+<figure class={`phone-figure ${className}`} id={id}>
+  <div class="phone-bezel">
+    <div class="phone-screen">
+      <img
+        src={src540}
+        srcset={`${src360} 360w, ${src540} 540w, ${src720} 720w`}
+        sizes="(max-width: 767px) 70vw, 300px"
+        width={width}
+        height={height}
+        alt={alt}
+        loading={priority ? 'eager' : 'lazy'}
+        decoding={priority ? 'sync' : 'async'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        class="phone-img"
+      />
+    </div>
+  </div>
+  {caption && <figcaption class="phone-caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .phone-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .phone-bezel {
+    position: relative;
+    width: min(100%, 278px);
+    padding: 5px;
+    border-radius: 30px;
+    background: linear-gradient(160deg, #252932 0%, #0d0e11 45%, #181b22 100%);
+    border: 1px solid rgba(13, 14, 17, 0.22);
+    box-shadow:
+      0 2px 6px rgba(13, 14, 17, 0.14),
+      0 22px 44px -12px rgba(13, 14, 17, 0.22);
+  }
+
+  @media (min-width: 1024px) {
+    .phone-bezel {
+      width: 296px;
+      padding: 7px;
+      border-radius: 34px;
+    }
+  }
+
+  .phone-screen {
+    border-radius: 25px;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  @media (min-width: 1024px) {
+    .phone-screen {
+      border-radius: 27px;
+    }
+  }
+
+  .phone-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .phone-caption {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    font-weight: 500;
+    color: var(--ink-muted);
+    text-align: center;
+    max-width: 38ch;
+  }
+</style>

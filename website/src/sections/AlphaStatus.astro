@@ -1,0 +1,243 @@
+---
+import Icon from '../components/Icon.astro';
+import { PRODUCT } from '../data/product';
+
+const rows = [
+  {
+    label: 'Build selection',
+    bridge: 'Default',
+    native: 'Optional, requires native toolchain',
+  },
+  {
+    label: 'Native Noble core',
+    bridge: 'Included',
+    native: 'Included',
+  },
+  {
+    label: 'Mobile UI',
+    bridge: 'Compose',
+    native: 'Compose',
+  },
+  {
+    label: 'Rendering path',
+    bridge: 'Android system rendering surface',
+    native: 'Ladybird LibWeb / LibWebView',
+  },
+  {
+    label: 'Availability',
+    bridge: 'Downloadable alpha APK',
+    native: 'Requires cross-compiled Ladybird libraries and testing',
+  },
+];
+---
+
+<section class="section section--zen" id="alpha" aria-labelledby="alpha-heading">
+  <div class="container">
+    <div class="alpha-intro" data-reveal>
+      <h2 id="alpha-heading">Built in the open. Still becoming.</h2>
+      <p class="lead alpha-lead">
+        Noble is available as an experimental Android project. The default build and the native
+        Ladybird build follow different rendering paths. Here is what that means today.
+      </p>
+    </div>
+
+    <!-- Desktop Comparison Table -->
+    <div class="alpha-table-wrap">
+      <table class="alpha-table">
+        <thead>
+          <tr>
+            <th scope="col">Capability</th>
+            <th scope="col">Bridge Mode</th>
+            <th scope="col">Ladybird Native Mode</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                <td>{r.bridge}</td>
+                <td>{r.native}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile Stacked Blocks (no horizontal scroll) -->
+    <div class="alpha-mobile-blocks">
+      <div class="alpha-card">
+        <h3>Bridge Mode</h3>
+        <dl class="alpha-dl">
+          {
+            rows.map((r) => (
+              <div class="alpha-dl-row">
+                <dt>{r.label}</dt>
+                <dd>{r.bridge}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="alpha-card">
+        <h3>Ladybird Native Mode</h3>
+        <dl class="alpha-dl">
+          {
+            rows.map((r) => (
+              <div class="alpha-dl-row">
+                <dt>{r.label}</dt>
+                <dd>{r.native}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+
+    <div class="alpha-footer">
+      <p class="alpha-caveat">
+        Early software can have compatibility issues or crashes. Do not rely on it for sensitive or
+        critical browsing until its security and reliability are demonstrated. Review release notes
+        before installing.
+      </p>
+
+      <div class="alpha-actions">
+        <a href={PRODUCT.urls.buildingLadybird} class="text-link" rel="noopener noreferrer">
+          <span>Read build documentation</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a href={PRODUCT.urls.releasesIndex} class="text-link" rel="noopener noreferrer">
+          <span>View releases</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .alpha-intro {
+    max-width: 680px;
+  }
+
+  .alpha-lead {
+    margin-top: 16px;
+  }
+
+  .alpha-table-wrap {
+    display: none;
+    margin-top: 40px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .alpha-table-wrap {
+      display: block;
+    }
+  }
+
+  .alpha-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .alpha-table th,
+  .alpha-table td {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9375rem;
+    vertical-align: top;
+  }
+
+  .alpha-table thead th {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--obsidian);
+    background: #fafcff;
+  }
+
+  .alpha-table tbody tr:last-child th,
+  .alpha-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .alpha-table tbody th {
+    font-weight: 600;
+    color: var(--obsidian);
+    width: 24%;
+  }
+
+  .alpha-table tbody td {
+    color: var(--ink-muted);
+    width: 38%;
+  }
+
+  /* Mobile Stacked Cards */
+  .alpha-mobile-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  @media (min-width: 768px) {
+    .alpha-mobile-blocks {
+      display: none;
+    }
+  }
+
+  .alpha-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    padding: 20px;
+  }
+
+  .alpha-card h3 {
+    margin-bottom: 14px;
+  }
+
+  .alpha-dl {
+    margin: 0;
+  }
+
+  .alpha-dl-row {
+    padding-block: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  .alpha-dl-row dt {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--obsidian);
+  }
+
+  .alpha-dl-row dd {
+    margin-top: 2px;
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+  }
+
+  .alpha-footer {
+    margin-top: 32px;
+    max-width: 68ch;
+  }
+
+  .alpha-caveat {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .alpha-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin-top: 14px;
+  }
+</style>

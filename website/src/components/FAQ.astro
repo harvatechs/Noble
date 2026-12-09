@@ -1,0 +1,111 @@
+---
+import { PRODUCT } from '../data/product';
+import Icon from './Icon.astro';
+
+const faqs = [
+  {
+    q: 'Is Noble ready for everyday browsing?',
+    a: 'It is experimental. Some pages or functions may not work as expected. Keep a trusted browser for important tasks.',
+  },
+  {
+    q: 'Does the alpha already use Ladybird?',
+    a: 'The documented default is Bridge Mode (Android system rendering surface paired with Noble’s native C++ core). Native Ladybird rendering requires a separate supported build; check the release information for the exact mode.',
+  },
+  {
+    q: 'Does Noble require Google Play Services?',
+    a: 'Reducing reliance on Google services is a project goal. Check the published dependency and build documentation in the repository for the current release.',
+  },
+  {
+    q: 'Is Noble affiliated with Ladybird?',
+    a: `No. Noble is an independent Android project targeting the Ladybird engine. Learn more about the upstream project at ${PRODUCT.urls.ladybirdUpstream}`,
+  },
+  {
+    q: 'Can I use Noble on another platform?',
+    a: 'This landing page is for the Android project only. Desktop or iOS builds are not offered here.',
+  },
+  {
+    q: 'Can I contribute?',
+    a: 'Yes. Both Kotlin/Jetpack Compose UI contributors and C++20/JNI engine contributors can get started via the repository contribution guide.',
+  },
+];
+---
+
+<div class="faq-list">
+  <h3 class="faq-heading">Frequently asked questions</h3>
+  {
+    faqs.map((item) => (
+      <details class="faq-item">
+        <summary class="faq-summary">
+          <span>{item.q}</span>
+          <Icon name="chevron-down" size={18} class="faq-chevron" />
+        </summary>
+        <div class="faq-body">
+          <p>{item.a}</p>
+        </div>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .faq-list {
+    margin-top: 56px;
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  .faq-heading {
+    margin-bottom: 16px;
+  }
+
+  .faq-item {
+    border-top: 1px solid var(--line);
+  }
+
+  .faq-item:last-of-type {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 52px;
+    padding-block: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--obsidian);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-summary:hover {
+    color: var(--royal-cobalt);
+  }
+
+  .faq-chevron {
+    flex-shrink: 0;
+    color: var(--ink-muted);
+    transition: transform 180ms var(--ease-out);
+  }
+
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+    color: var(--royal-cobalt);
+  }
+
+  .faq-body {
+    padding-bottom: 18px;
+  }
+
+  .faq-body p {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+</style>

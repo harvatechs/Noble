@@ -1,0 +1,54 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { PRODUCT } from '../data/product';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<SiteLayout title={`Page not found — ${PRODUCT.name}`}>
+  <Header />
+  <main id="main" class="section">
+    <div class="container not-found-box">
+      <p class="eyebrow">404</p>
+      <h1>That page isn&apos;t here.</h1>
+      <p class="lead">
+        Return to the Noble Browser home page to explore the Android alpha or inspect the
+        repository.
+      </p>
+      <div class="not-found-actions">
+        <a href={base} class="btn btn--primary">Back to Noble home</a>
+        <a href={PRODUCT.urls.repo} class="btn btn--secondary" rel="noopener noreferrer">
+          Open repository
+        </a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</SiteLayout>
+
+<style>
+  .not-found-box {
+    max-width: 600px;
+    padding-block: 48px;
+  }
+
+  .not-found-box h1 {
+    margin-top: 12px;
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .not-found-box .lead {
+    margin-top: 16px;
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+</style>

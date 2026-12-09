@@ -1,0 +1,107 @@
+---
+import Icon from '../components/Icon.astro';
+import { PRODUCT } from '../data/product';
+
+const links = [
+  { label: 'Explore source', href: PRODUCT.urls.repo },
+  { label: 'Contribute', href: PRODUCT.urls.contributing },
+  { label: 'Report an issue', href: PRODUCT.urls.issues },
+];
+---
+
+<section class="section" id="open" aria-labelledby="open-heading">
+  <div class="container open-grid">
+    <div class="open-copy" data-reveal>
+      <p class="eyebrow">
+        <Icon name="source" size={16} />
+        <span>Open development</span>
+      </p>
+      <h2 id="open-heading" class="open-title">A browser you can look inside.</h2>
+      <p class="lead open-lead">
+        Noble is developed publicly. Explore the Android interface, native bridge and engine
+        integration, report problems, or help move the project forward.
+      </p>
+    </div>
+
+    <div class="open-links-wrap">
+      <ul class="open-links">
+        {
+          links.map((item) => (
+            <li>
+              <a href={item.href} class="open-link-row" rel="noopener noreferrer">
+                <span>{item.label}</span>
+                <Icon name="arrow-right" size={18} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="open-meta">
+        Repository license:{' '}
+        <a href={PRODUCT.urls.license} rel="noopener noreferrer">{PRODUCT.license}</a> &middot;{' '}
+        <a href={PRODUCT.urls.security} rel="noopener noreferrer">Security policy</a> (for responsible
+        vulnerability disclosure).
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .open-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .open-grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: 64px;
+    }
+  }
+
+  .open-title {
+    margin-top: 14px;
+  }
+
+  .open-lead {
+    margin-top: 18px;
+    max-width: 52ch;
+  }
+
+  .open-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .open-link-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 1.0625rem;
+    font-weight: 650;
+    color: var(--obsidian);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .open-links li:last-child .open-link-row {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .open-link-row:hover {
+    color: var(--royal-cobalt);
+  }
+
+  .open-meta {
+    margin-top: 20px;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+</style>

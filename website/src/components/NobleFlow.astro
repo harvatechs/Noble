@@ -1,0 +1,86 @@
+---
+export interface Props {
+  variant?: 'hero' | 'closing';
+  class?: string;
+}
+
+const { variant = 'hero', class: className = '' } = Astro.props;
+---
+
+<svg
+  class={`noble-flow noble-flow--${variant} ${className}`}
+  viewBox={variant === 'hero' ? '0 0 640 640' : '0 0 480 280'}
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <linearGradient id={`flowCobalt-${variant}`} x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1252B1"></stop>
+      <stop offset="55%" stop-color="#1E69D9"></stop>
+      <stop offset="100%" stop-color="#5C9DFF"></stop>
+    </linearGradient>
+    <linearGradient id={`flowSky-${variant}`} x1="15%" y1="5%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#1E69D9"></stop>
+      <stop offset="65%" stop-color="#5C9DFF"></stop>
+      <stop offset="100%" stop-color="#9BC3FF"></stop>
+    </linearGradient>
+    <linearGradient id={`flowMist-${variant}`} x1="0%" y1="15%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#5C9DFF" stop-opacity="0.88"></stop>
+      <stop offset="100%" stop-color="#9BC3FF" stop-opacity="0.95"></stop>
+    </linearGradient>
+  </defs>
+
+  {
+    variant === 'hero' ? (
+      <g>
+        {/* Outer sculptural cobalt arc echoing the Noble tiger mane */}
+        <path
+          d="M 420 56 C 230 96, 118 242, 134 406 C 146 520, 232 588, 358 602 C 254 554, 210 472, 218 372 C 228 240, 326 146, 488 124 C 538 118, 574 96, 594 74 C 538 48, 476 44, 420 56 Z"
+          fill={`url(#flowCobalt-${variant})`}
+        />
+        {/* Middle Signal Azure ribbon */}
+        <path
+          d="M 466 138 C 304 166, 212 276, 224 410 C 234 504, 306 566, 412 582 C 330 536, 294 468, 302 384 C 312 274, 396 200, 534 186 C 566 182, 594 166, 610 146 C 564 130, 514 128, 466 138 Z"
+          fill={`url(#flowSky-${variant})`}
+        />
+        {/* Inner Light Sky to Ice Mist highlight ribbon */}
+        <path
+          d="M 502 220 C 378 242, 308 326, 318 424 C 326 494, 380 542, 460 558 C 402 522, 376 472, 382 408 C 390 326, 452 272, 558 262 C 580 260, 600 248, 612 232 C 578 216, 538 214, 502 220 Z"
+          fill={`url(#flowMist-${variant})`}
+        />
+      </g>
+    ) : (
+      <g>
+        <path
+          d="M 48 228 C 118 116, 238 66, 396 84 C 304 108, 234 156, 198 244 C 142 252, 90 246, 48 228 Z"
+          fill={`url(#flowCobalt-${variant})`}
+        />
+        <path
+          d="M 118 242 C 180 148, 282 106, 426 122 C 344 146, 286 188, 258 254 C 206 260, 158 256, 118 242 Z"
+          fill={`url(#flowSky-${variant})`}
+        />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .noble-flow {
+    display: block;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .noble-flow--hero {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 24px 40px rgba(18, 82, 177, 0.14));
+  }
+
+  .noble-flow--closing {
+    width: 260px;
+    height: auto;
+    opacity: 0.92;
+  }
+</style>

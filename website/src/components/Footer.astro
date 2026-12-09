@@ -1,0 +1,138 @@
+---
+import { PRODUCT } from '../data/product';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const markSrc = `${base}media/brand/noble-mark.webp`;
+const buildYear = new Date().getFullYear();
+---
+
+<footer class="site-footer" id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src={markSrc} alt="" width="28" height="28" loading="lazy" decoding="async" />
+        <div>
+          <p class="footer-title">{PRODUCT.name}</p>
+          <p class="footer-sub">An independent Android browser project.</p>
+        </div>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href={PRODUCT.urls.repo} rel="noopener noreferrer">Source</a>
+        <a href={PRODUCT.urls.releasesIndex} rel="noopener noreferrer">Releases</a>
+        <a href={PRODUCT.urls.security} rel="noopener noreferrer">Security</a>
+        <a href={PRODUCT.urls.license} rel="noopener noreferrer">License ({PRODUCT.license})</a>
+        <a href="#website-privacy">Website privacy</a>
+      </nav>
+    </div>
+
+    <div class="footer-privacy" id="website-privacy">
+      <h3>Website privacy</h3>
+      <p>
+        This static website sets no cookies, runs no analytics scripts, and sends no background API
+        requests. Static hosting infrastructure (such as GitHub Pages or Cloudflare Pages) may log
+        standard HTTP request metadata (IP address and user agent) in accordance with the
+        host&apos;s operational policy. External links to GitHub or Ladybird are governed by those
+        sites&apos; own privacy policies once you follow them.
+      </p>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        &copy; {buildYear}
+        {PRODUCT.ownerDisplayName}. Repository licensed under{' '}
+        <a href={PRODUCT.urls.license} rel="noopener noreferrer">{PRODUCT.license}</a>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    background-color: var(--zen-surface);
+    padding-block: 48px 36px;
+  }
+
+  .footer-top {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (min-width: 768px) {
+    .footer-top {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--obsidian);
+  }
+
+  .footer-sub {
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--obsidian);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: var(--royal-cobalt);
+    text-decoration: underline;
+  }
+
+  .footer-privacy {
+    padding-block: 24px;
+    border-bottom: 1px solid var(--line);
+    max-width: 72ch;
+  }
+
+  .footer-privacy h3 {
+    font-size: 0.9375rem;
+    font-weight: 650;
+    margin-bottom: 8px;
+  }
+
+  .footer-privacy p {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .footer-bottom {
+    padding-top: 20px;
+  }
+
+  .footer-bottom p {
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+  }
+</style>

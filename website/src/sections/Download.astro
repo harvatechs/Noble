@@ -1,0 +1,172 @@
+---
+import DownloadAction from '../components/DownloadAction.astro';
+import FAQ from '../components/FAQ.astro';
+import NobleFlow from '../components/NobleFlow.astro';
+import { PRODUCT } from '../data/product';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const markSrc = `${base}media/brand/noble-mark.webp`;
+
+const isConfirmed = PRODUCT.releaseStatus === 'confirmed';
+---
+
+<section class="section" id="download" aria-labelledby="download-heading">
+  <div class="container">
+    <div class="closing-stage" data-reveal>
+      <div class="closing-flow" aria-hidden="true">
+        <NobleFlow variant="closing" />
+      </div>
+
+      <img
+        src={markSrc}
+        alt=""
+        width="44"
+        height="44"
+        class="closing-mark"
+        loading="lazy"
+        decoding="async"
+      />
+
+      <h2 id="download-heading" class="closing-title">Meet a quieter web.</h2>
+      <p class="lead closing-lead">
+        Try Noble&apos;s Android alpha and be part of its next chapter.
+      </p>
+
+      <div class="closing-cta-wrap">
+        <DownloadAction variant="primary" showSecondary={false} class="download-action--inline" />
+        <a
+          href={isConfirmed ? PRODUCT.urls.releaseTag : PRODUCT.urls.releasesIndex}
+          class="btn btn--secondary"
+          rel="noopener noreferrer"
+        >
+          View release notes
+        </a>
+      </div>
+
+      {
+        isConfirmed && (
+          <p class="closing-meta">
+            {PRODUCT.platform} &middot; {PRODUCT.version} &middot; Experimental release &middot;{' '}
+            {PRODUCT.apkSizeLabel} &middot; {PRODUCT.minAndroidLabel} &middot; {PRODUCT.abisLabel}
+          </p>
+        )
+      }
+
+      <div class="install-steps">
+        <h3>Installation notes</h3>
+        <ol>
+          <li>Download the verified APK from Noble&apos;s GitHub release.</li>
+          <li>Open it on a compatible Android device and review the source and app details.</li>
+          <li>
+            If Android prompts for permission to install from that specific source, allow only if
+            you trust the verified publisher; turn that permission off again after installation.
+          </li>
+          <li>
+            If install fails, check the release&apos;s requirements or report an issue. Keep a
+            normal browser for critical activities during the alpha.
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <FAQ />
+  </div>
+</section>
+
+<style>
+  .closing-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 48px 20px;
+    border-radius: var(--radius-stage);
+    background: var(--zen-surface);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .closing-stage {
+      padding: 64px 40px;
+    }
+  }
+
+  .closing-flow {
+    position: absolute;
+    right: -24px;
+    bottom: -24px;
+    pointer-events: none;
+    opacity: 0.45;
+  }
+
+  .closing-mark {
+    position: relative;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+
+  .closing-title {
+    position: relative;
+    z-index: 1;
+    margin-top: 16px;
+  }
+
+  .closing-lead {
+    position: relative;
+    z-index: 1;
+    margin-top: 12px;
+    max-width: 46ch;
+  }
+
+  .closing-cta-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .closing-meta {
+    position: relative;
+    z-index: 1;
+    margin-top: 16px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .install-steps {
+    position: relative;
+    z-index: 1;
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    max-width: 620px;
+    text-align: left;
+  }
+
+  .install-steps h3 {
+    font-size: 1rem;
+    font-weight: 650;
+    margin-bottom: 12px;
+  }
+
+  .install-steps ol {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--ink-muted);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+</style>

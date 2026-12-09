@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light;
+
+  /* Brand & Semantic Color Tokens */
+  --royal-cobalt: #1252b1;
+  --signal-azure: #1e69d9;
+  --light-sky: #5c9dff;
+  --ice-mist: #9bc3ff;
+  --obsidian: #0d0e11;
+  --white: #ffffff;
+  --zen-surface: #f4f7fc;
+  --ink-muted: #4e5969;
+  --line: #dde4ef;
+  --control-line: #748399;
+
+  /* Typography */
+  --font-sans:
+    'Manrope Variable', 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-btn: 10px;
+  --radius-panel: 16px;
+  --radius-stage: 24px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --header-h: 64px;
+  --gutter: 20px;
+  --content-max: 1280px;
+  --prose-max: 68ch;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 220ms;
+}
+
+@media (min-width: 480px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 76px;
+    --gutter: 56px;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --gutter: 80px;
+  }
+}

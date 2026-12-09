@@ -1,0 +1,80 @@
+---
+import EngineLens from '../components/EngineLens.astro';
+import Icon from '../components/Icon.astro';
+import { PRODUCT } from '../data/product';
+---
+
+<section class="section" id="engine" aria-labelledby="engine-heading">
+  <div class="container engine-grid">
+    <div class="engine-copy" data-reveal>
+      <p class="eyebrow">
+        <Icon name="layers" size={16} />
+        <span>Architecture</span>
+      </p>
+      <h2 id="engine-heading" class="engine-title">The web deserves more than one engine.</h2>
+      <p class="lead engine-lead">
+        On Android, much of the browsing experience relies on the same underlying rendering
+        technology. Noble explores a different direction: a native mobile shell with a separate
+        engine boundary.
+      </p>
+      <p class="engine-body">
+        Built with Kotlin and Jetpack Compose, Noble uses a C++20 JNI interface to connect the
+        experience on screen with the native core. That separation is the foundation for integrating
+        Ladybird&apos;s rendering libraries.
+      </p>
+
+      <div class="engine-links">
+        <a href={PRODUCT.urls.ladybirdUpstream} class="text-link" rel="noopener noreferrer">
+          <span>What is Ladybird?</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a href={PRODUCT.urls.buildingLadybird} class="text-link" rel="noopener noreferrer">
+          <span>Read the native engine guide</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    </div>
+
+    <div class="engine-visual">
+      <EngineLens />
+    </div>
+  </div>
+</section>
+
+<style>
+  .engine-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .engine-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 48px;
+      align-items: center;
+    }
+  }
+
+  .engine-title {
+    margin-top: 14px;
+  }
+
+  .engine-lead {
+    margin-top: 20px;
+  }
+
+  .engine-body {
+    margin-top: 16px;
+    max-width: 56ch;
+  }
+
+  .engine-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin-top: 24px;
+  }
+</style>

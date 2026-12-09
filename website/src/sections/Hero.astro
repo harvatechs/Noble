@@ -1,0 +1,129 @@
+---
+import DownloadAction from '../components/DownloadAction.astro';
+import NobleFlow from '../components/NobleFlow.astro';
+import PhoneFrame from '../components/PhoneFrame.astro';
+---
+
+<section class="hero-section" id="intro" aria-labelledby="hero-heading">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow eyebrow--pill">Android &middot; Early alpha</p>
+      <h1 id="hero-heading" class="hero-title">A fresh engine for a quieter web.</h1>
+      <p class="lead hero-lead">
+        Noble is an open-source Android browser with a calmer interface, thoughtful privacy
+        controls, and an architecture built to explore independent web rendering.
+      </p>
+
+      <div class="hero-actions">
+        <DownloadAction variant="primary" />
+      </div>
+
+      <p class="hero-trust">
+        Experimental release. The default alpha uses Bridge Mode; native Ladybird rendering requires
+        a separate build. <a href="#alpha">See alpha status</a>.
+      </p>
+    </div>
+
+    <div class="hero-visual" data-hero-visual>
+      <div class="hero-flow-wrap" data-hero-flow>
+        <NobleFlow variant="hero" />
+      </div>
+      <div class="hero-phone-stage" data-hero-stage>
+        <PhoneFrame
+          imageBase="noble-home"
+          width={540}
+          height={1224}
+          alt="Noble Browser Android home screen with Personal, Work and Focus spaces and the bottom command dock."
+          priority={true}
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-section {
+    padding-block: 40px 64px;
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .hero-section {
+      padding-block: 56px 88px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-section {
+      padding-block: 68px 112px;
+    }
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 32px;
+    }
+  }
+
+  .hero-copy {
+    max-width: 540px;
+  }
+
+  .hero-title {
+    margin-top: 20px;
+  }
+
+  .hero-lead {
+    margin-top: 20px;
+  }
+
+  .hero-actions {
+    margin-top: 28px;
+  }
+
+  .hero-trust {
+    margin-top: 18px;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--ink-muted);
+    max-width: 48ch;
+  }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-block: 12px;
+  }
+
+  .hero-flow-wrap {
+    position: absolute;
+    width: min(115%, 440px);
+    right: -6%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-flow-wrap {
+      width: min(110%, 540px);
+      right: 2%;
+    }
+  }
+
+  .hero-phone-stage {
+    position: relative;
+    z-index: 1;
+    transform-style: preserve-3d;
+  }
+</style>

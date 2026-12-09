@@ -1,0 +1,120 @@
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: 64px;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 96px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: 128px;
+  }
+}
+
+.section--zen {
+  background-color: var(--zen-surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--royal-cobalt);
+  letter-spacing: -0.01em;
+}
+
+.eyebrow--pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--zen-surface);
+  border: 1px solid var(--line);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: var(--radius-btn);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.btn--primary {
+  background-color: var(--royal-cobalt);
+  color: var(--white);
+}
+
+.btn--primary:hover {
+  background-color: var(--signal-azure);
+  color: var(--white);
+  transform: translateY(-1px);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+}
+
+.btn--secondary {
+  background-color: var(--white);
+  color: var(--obsidian);
+  border-color: var(--control-line);
+}
+
+.btn--secondary:hover {
+  border-color: var(--royal-cobalt);
+  color: var(--royal-cobalt);
+  transform: translateY(-1px);
+}
+
+.btn--compact {
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 0.875rem;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 650;
+  font-size: 0.9375rem;
+  color: var(--royal-cobalt);
+  text-decoration: none;
+}
+
+.text-link:hover {
+  color: var(--signal-azure);
+  text-decoration: underline;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}

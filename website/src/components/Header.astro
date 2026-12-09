@@ -1,0 +1,191 @@
+---
+import { PRODUCT } from '../data/product';
+import Icon from './Icon.astro';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const markSrc = `${base}media/brand/noble-mark.webp`;
+
+const isConfirmed = PRODUCT.releaseStatus === 'confirmed';
+const headerCtaLabel = isConfirmed ? 'Download alpha' : 'Release details';
+---
+
+<header class="site-header" id="top" data-site-header>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="container header-inner">
+    <a href="#top" class="brand-link" aria-label="Noble Browser home">
+      <img src={markSrc} alt="" width="30" height="30" class="brand-mark" decoding="async" />
+      <span class="brand-name">{PRODUCT.shortName}</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#engine" class="nav-link">The engine</a>
+      <a href="#open" class="nav-link">Open source</a>
+      <a href="#download" class="btn btn--primary btn--compact">{headerCtaLabel}</a>
+    </nav>
+
+    <div class="mobile-actions">
+      <a href="#download" class="btn btn--primary btn--compact">{headerCtaLabel}</a>
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        aria-label="Open navigation menu"
+        data-menu-toggle
+      >
+        <span data-menu-icon-open><Icon name="menu" size={22} /></span>
+        <span data-menu-icon-close hidden><Icon name="close" size={22} /></span>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav-panel"
+    class="mobile-nav-panel"
+    aria-label="Mobile navigation"
+    data-mobile-nav
+  >
+    <div class="container mobile-nav-list">
+      <a href="#experience" class="mobile-nav-link" data-mobile-link>Experience</a>
+      <a href="#engine" class="mobile-nav-link" data-mobile-link>The engine</a>
+      <a href="#alpha" class="mobile-nav-link" data-mobile-link>Alpha status</a>
+      <a href="#open" class="mobile-nav-link" data-mobile-link>Open source</a>
+      <a href="#download" class="mobile-nav-link" data-mobile-link>Download</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--white);
+    border-bottom: 1px solid transparent;
+    transition: border-color 180ms var(--ease-out);
+  }
+
+  .site-header.is-scrolled {
+    border-bottom-color: var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+    gap: 16px;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    text-decoration: none;
+    color: var(--obsidian);
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+  }
+
+  .brand-name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--obsidian);
+  }
+
+  .desktop-nav {
+    display: none;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.9375rem;
+    font-weight: 550;
+    color: var(--obsidian);
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    color: var(--royal-cobalt);
+  }
+
+  .mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: var(--radius-btn);
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--obsidian);
+    cursor: pointer;
+  }
+
+  .menu-toggle:hover {
+    border-color: var(--control-line);
+  }
+
+  .mobile-nav-panel {
+    border-top: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  /* Progressive enhancement: visible if JS is disabled, collapsed when JS initializes */
+  :global(html.js-enabled) .mobile-nav-panel:not(.is-open) {
+    display: none;
+  }
+
+  .mobile-nav-list {
+    display: flex;
+    flex-direction: column;
+    padding-block: 10px;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--obsidian);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mobile-nav-link:last-child {
+    border-bottom: none;
+  }
+
+  @media (min-width: 768px) {
+    .desktop-nav {
+      display: flex;
+    }
+
+    .mobile-actions,
+    .mobile-nav-panel {
+      display: none !important;
+    }
+  }
+</style>

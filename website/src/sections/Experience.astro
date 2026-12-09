@@ -1,0 +1,38 @@
+---
+import FeatureGallery from '../components/FeatureGallery.astro';
+---
+
+<section class="section" id="experience" aria-labelledby="experience-heading">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <h2 id="experience-heading">Make room for what matters.</h2>
+      <p class="lead section-lead">
+        A browser should make the web easier to use, not ask for more of your attention.
+      </p>
+    </div>
+
+    <div class="experience-body">
+      <FeatureGallery />
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-header {
+    max-width: 640px;
+  }
+
+  .section-lead {
+    margin-top: 16px;
+  }
+
+  .experience-body {
+    margin-top: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    .experience-body {
+      margin-top: 56px;
+    }
+  }
+</style>
